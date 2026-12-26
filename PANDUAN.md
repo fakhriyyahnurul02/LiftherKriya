@@ -23,6 +23,7 @@ Kalau `Code.gs` diubah: **Deploy > Manage deployments > Edit > New version**.
 Cara pemilik toko memakai Sheet:
 - Ubah kolom `status` pesanan menjadi `Diterima`, `Diproses`, `Finishing`, `Dikirim`, atau `Selesai`. Halaman Lacak Pesanan ikut berubah.
 - Ulasan baru berstatus `pending`. Ubah menjadi `approved` agar tampil (paling lambat 1 menit).
+- Kelola stok produk melalui `admin-stok.php`. Stok awal setiap produk adalah 50 dan berkurang setelah pesanan berhasil disimpan.
 
 Sheet berisi nama, nomor WA, dan alamat. Untuk link di Google Classroom, bagikan **hanya ke email dosen** (Viewer),
 atau buat salinan berisi data uji saja. Jangan "Anyone with the link" kalau sudah ada data pembeli asli.
@@ -67,8 +68,8 @@ data. Katakan terus terang. Pengembangan: regresi log-linear dari data harga pen
 **Keamanannya?** Token CSRF, `htmlspecialchars` (cegah XSS), validasi server, cek tipe dan ukuran file,
 pencegahan rumus di Sheet, lacak pesanan butuh kode + 4 digit WA, rahasia tidak masuk GitHub.
 
-**Kekurangannya?** Belum ada pembayaran online, halaman admin, atau verifikasi bahwa pengulas benar pembeli.
-Halaman Statistik masih publik.
+**Kekurangannya?** Belum ada pembayaran online atau verifikasi bahwa pengulas benar pembeli.
+Halaman Statistik masih publik, dan halaman admin stok sebaiknya dilindungi kata sandi sebelum digunakan secara publik.
 
 ## 6. Peta file untuk tiap anggota
 | Orang | Bagian | File |

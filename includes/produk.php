@@ -146,7 +146,7 @@ foreach ($katalog as $ruang => $daftarKategori) {
     foreach ($daftarKategori as $kategori => $daftar) {
         foreach ($daftar as $id => [$nama, $harga, $ukuran, $bahan, $po, $deskripsi]) {
             $produk[$id] = ['ruang'=>$ruang, 'nama'=>$nama, 'kategori'=>$kategori, 'harga'=>$harga, 'ukuran'=>$ukuran,
-                'kayu'=>$bahan, 'po'=>$po, 'unggulan'=>in_array($id, $unggulan, true), 'img'=>"produk/$id.jpg", 'deskripsi'=>$deskripsi];
+                'kayu'=>$bahan, 'po'=>$po, 'stok'=>50, 'unggulan'=>in_array($id, $unggulan, true), 'img'=>"produk/$id.jpg", 'deskripsi'=>$deskripsi];
         }
     }
 }

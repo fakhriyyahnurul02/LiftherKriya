@@ -4,8 +4,53 @@ if (session_status() === PHP_SESSION_NONE) session_start();
 
 function e($s): string { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 function rupiah($n): string { return 'Rp' . number_format((float)$n, 0, ',', '.'); }
-function produk_semua(): array { static $p; return $p ??= require __DIR__ . '/produk.php'; }
+function produk_semua(): array {
+    static $p;
+    if ($p !== null) return $p;
+    $p = require __DIR__ . '/produk.php';
+    $fp = __DIR__ . '/../data/stok.json';
+    $stok = is_file($fp) ? (json_decode(file_get_contents($fp), true) ?: []) : [];
+    foreach ($p as $id => &$produk) {
+        $produk['stok'] = isset($stok[$id]) ? max(0, (int)$stok[$id]) : ($produk['stok'] ?? 50);
+    }
+    unset($produk);
+    return $p;
+}
 function mode_demo(): bool { return APPS_SCRIPT_URL === ''; }
+
+function kurangi_stok(array $keranjang): bool {
+    $dir = __DIR__ . '/../data';
+    if (!is_dir($dir) && !mkdir($dir, 0777, true) && !is_dir($dir)) return false;
+    $fp = fopen($dir . '/stok.json', 'c+');
+    if (!$fp) return false;
+    flock($fp, LOCK_EX);
+    $stok = json_decode(stream_get_contents($fp), true) ?: [];
+    $produk = produk_semua();
+    foreach ($keranjang as $id => $qty) {
+        $id = (string)$id;
+        $qty = max(0, (int)$qty);
+        if (!isset($produk[$id]) || !$qty) continue;
+        $tersedia = isset($stok[$id]) ? (int)$stok[$id] : (int)($produk[$id]['stok'] ?? 50);
+        if ($qty > $tersedia) {
+            flock($fp, LOCK_UN);
+            fclose($fp);
+            return false;
+        }
+    }
+    foreach ($keranjang as $id => $qty) {
+        $id = (string)$id;
+        $qty = max(0, (int)$qty);
+        if (!isset($produk[$id]) || !$qty) continue;
+        $tersedia = isset($stok[$id]) ? (int)$stok[$id] : (int)($produk[$id]['stok'] ?? 50);
+        $stok[$id] = max(0, $tersedia - $qty);
+    }
+    ftruncate($fp, 0);
+    rewind($fp);
+    $ok = fwrite($fp, json_encode($stok, JSON_PRETTY_PRINT)) !== false;
+    flock($fp, LOCK_UN);
+    fclose($fp);
+    return $ok;
+}
 
 /* ---------- Keamanan form ---------- */
 function csrf_field(): string {
@@ -79,9 +124,15 @@ function gambar(string $nama): string {
 function kartu_produk(string $id, array $p): string {
     $r = rating_produk($id);
     $info = $r['jumlah'] ? bintang($r['rata']) . ' <small>' . number_format($r['rata'], 1) . ' (' . $r['jumlah'] . ')</small>' : '<small class="text-muted">Belum ada ulasan</small>';
+    $stok = (int)$p['stok'];
+    $statusStok = $stok > 0
+        ? '<div class="small teks-lembut mb-2">Stok tersedia: <strong>' . $stok . '</strong></div>'
+        : '<div class="small text-danger mb-2">Stok habis</div>';
+    $tombol = $stok > 0
+        ? '<button class="btn btn-jati mt-auto" data-tambah="' . e($id) . '">+ Keranjang</button>'
+        : '<button class="btn btn-secondary mt-auto" disabled>Stok Habis</button>';
     return '<div class="card h-100 kartu"><a href="product.php?id=' . e($id) . '"><img src="assets/img/' . e($p['img']) . '" loading="lazy" class="card-img-top" alt="' . e($p['nama']) . '"></a>'
         . '<div class="card-body d-flex flex-column"><span class="label-kategori">' . e($p['kategori']) . ' · ' . e($p['kayu']) . '</span>'
         . '<h3 class="h5 mt-1"><a class="stretched" href="product.php?id=' . e($id) . '">' . e($p['nama']) . '</a></h3>'
-        . '<div class="mb-2">' . $info . '</div><div class="harga mb-3">' . rupiah($p['harga']) . '</div>'
-        . '<button class="btn btn-jati mt-auto" data-tambah="' . e($id) . '">+ Keranjang</button></div></div>';
+        . '<div class="mb-2">' . $info . '</div><div class="harga mb-2">' . rupiah($p['harga']) . '</div>' . $statusStok . $tombol . '</div></div>';
 }

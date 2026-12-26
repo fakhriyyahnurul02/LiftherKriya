@@ -36,13 +36,13 @@ $judul = $p['nama']; require 'partials/header.php';
         <?php else: ?><span class="teks-lembut">Belum ada ulasan</span><?php endif ?></p>
       <p class="harga fs-3"><?= rupiah($p['harga']) ?></p>
       <p><?= e($p['deskripsi']) ?></p>
-      <table class="table"><tr><th>Bahan</th><td><?= e($p['kayu']) ?></td></tr><tr><th>Ukuran</th><td><?= e($p['ukuran']) ?></td></tr><tr><th>Estimasi PO</th><td><?= $p['po'] ?> hari</td></tr></table>
+      <table class="table"><tr><th>Bahan</th><td><?= e($p['kayu']) ?></td></tr><tr><th>Ukuran</th><td><?= e($p['ukuran']) ?></td></tr><tr><th>Estimasi PO</th><td><?= $p['po'] ?> hari</td></tr><tr><th>Stok tersedia</th><td><strong><?= (int)$p['stok'] ?></strong> unit</td></tr></table>
       <div class="d-flex gap-2 flex-wrap align-items-center">
         <label for="qty" class="visually-hidden">Jumlah</label>
-        <input type="number" class="form-control input-qty" id="qty" min="1" max="99" value="1">
-        <button class="btn btn-jati btn-lg" data-tambah="<?= e($id) ?>" data-dari="qty">+ Keranjang</button>
-        <a class="btn btn-garis btn-lg" href="custom-order.php">Ukuran lain</a>
-        <?php if (NOMOR_WA): ?><a class="btn btn-success btn-lg" target="_blank" rel="noopener" href="https://wa.me/<?= e(NOMOR_WA) ?>?text=<?= rawurlencode("Halo, saya mau tanya {$p['nama']}") ?>">Tanya via WhatsApp</a><?php endif ?>
+        <input type="number" class="form-control input-qty" id="qty" min="1" max="<?= max(1, (int)$p['stok']) ?>" value="<?= $p['stok'] > 0 ? 1 : 0 ?>" <?= $p['stok'] > 0 ? '' : 'disabled' ?>>
+        <button class="btn btn-jati aksi-produk" data-tambah="<?= e($id) ?>" data-dari="qty" <?= $p['stok'] > 0 ? '' : 'disabled' ?>><?= $p['stok'] > 0 ? '+ Keranjang' : 'Stok Habis' ?></button>
+        <a class="btn btn-garis aksi-produk" href="custom-order.php">Ukuran lain</a>
+        <?php if (NOMOR_WA): ?><a class="btn btn-success aksi-produk" target="_blank" rel="noopener" href="https://wa.me/<?= e(NOMOR_WA) ?>?text=<?= rawurlencode("Halo, saya mau tanya {$p['nama']}") ?>">Tanya via WhatsApp</a><?php endif ?>
       </div>
     </div>
   </div>

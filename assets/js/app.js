@@ -12,7 +12,7 @@
     const k = baca();
     let jumlah = 0, subtotal = 0, po = 0, html = '', rincian = '';
     for (const [id, isi] of Object.entries(k)) {
-      const p = PRODUK[id], qty = Math.min(99, Math.floor(Number(isi)));
+      const p = PRODUK[id], qty = p ? Math.min(p.stok, 99, Math.floor(Number(isi))) : 0;
       if (!p || !(qty > 0)) continue;
       rincian += `<li class="d-flex justify-content-between gap-3"><span>${p.nama} × ${qty}</span><span>${rupiah(p.harga * qty)}</span></li>`;
       jumlah += qty; subtotal += p.harga * qty; po = Math.max(po, p.po);
@@ -20,7 +20,7 @@
         <img src="assets/img/${p.img}" alt="" class="rounded foto-mini">
         <div class="flex-grow-1"><a href="product.php?id=${id}"><strong>${p.nama}</strong></a><br><small>${rupiah(p.harga)}</small></div>
         <div class="btn-group"><button class="btn btn-outline-secondary btn-sm" data-ubah="${id}" data-d="-1">−</button>
-        <span class="btn btn-sm">${qty}</span><button class="btn btn-outline-secondary btn-sm" data-ubah="${id}" data-d="1">+</button></div>
+        <span class="btn btn-sm">${qty}</span><button class="btn btn-outline-secondary btn-sm" data-ubah="${id}" data-d="1" ${qty >= p.stok ? 'disabled' : ''}>+</button></div>
         <strong>${rupiah(p.harga * qty)}</strong>
         <button class="btn btn-link text-danger btn-sm" data-hapus="${id}">Hapus</button></div>`;
     }
@@ -43,11 +43,13 @@
     const k = baca(), d = t.dataset;
     if (d.tambah) {
       const n = d.dari ? Math.max(1, Math.floor(Number($(d.dari).value)) || 1) : 1;
-      k[d.tambah] = Math.min(99, (Number(k[d.tambah]) || 0) + n);
+      const stok = Math.max(0, Number(PRODUK[d.tambah]?.stok) || 0);
+      k[d.tambah] = Math.min(stok, 99, (Number(k[d.tambah]) || 0) + n);
       t.textContent = 'Ditambahkan ✓';
       setTimeout(() => t.textContent = '+ Keranjang', 1200);
     } else if (d.ubah) {
-      k[d.ubah] = Math.min(99, (k[d.ubah] || 0) + Number(d.d));
+      const stok = Math.max(0, Number(PRODUK[d.ubah]?.stok) || 0);
+      k[d.ubah] = Math.min(stok, 99, (k[d.ubah] || 0) + Number(d.d));
       if (k[d.ubah] <= 0) delete k[d.ubah];
     } else delete k[d.hapus];
     tulis(k);

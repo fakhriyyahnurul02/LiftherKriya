@@ -12,13 +12,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $item[] = $produk[$id]['nama'] . " x$qty";
         $subtotal += $produk[$id]['harga'] * $qty; $jumlah += $qty;
     }
+    foreach (is_array($keranjang) ? $keranjang : [] as $id => $qty) {
+        $qty = min(99, max(0, (int)$qty));
+        if (isset($produk[$id]) && $qty > (int)$produk[$id]['stok']) {
+            $error = 'Stok ' . $produk[$id]['nama'] . ' tidak mencukupi. Sisa ' . (int)$produk[$id]['stok'] . ' unit.';
+            break;
+        }
+    }
     if (!csrf_ok()) $error = 'Sesi kedaluwarsa, muat ulang halaman.';
     elseif (!$item) $error = 'Keranjang masih kosong.';
+    elseif ($error !== '') {}
     elseif ($nama === '' || $alamat === '' || !wa_valid($wa)) $error = 'Lengkapi nama, alamat, dan nomor WhatsApp yang benar (08...).';
     else {
         $kode = kode_pesanan('ORD');
         if (simpan('pesanan', ['kode'=>$kode, 'tanggal'=>date('Y-m-d H:i'), 'nama'=>$nama, 'wa'=>$wa, 'alamat'=>$alamat, 'item'=>implode(', ', $item), 'jumlah'=>$jumlah, 'subtotal'=>$subtotal, 'status'=>'Diterima'])) {
-            $sukses = ['kode'=>$kode, 'item'=>implode(', ', $item), 'subtotal'=>$subtotal];
+            if (kurangi_stok(is_array($keranjang) ? $keranjang : [])) {
+                $sukses = ['kode'=>$kode, 'item'=>implode(', ', $item), 'subtotal'=>$subtotal];
+            } else {
+                $error = 'Pesanan tersimpan, tetapi stok gagal diperbarui. Hubungi admin.';
+            }
         } else $error = 'Gagal mengirim pesanan. Keranjangmu masih tersimpan, coba lagi.';
     }
 }

@@ -18,13 +18,13 @@ $menu = [
   <title><?= e($judul ?? 'Home') ?> | <?= e(NAMA_TOKO) ?></title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/style.css?v=9" rel="stylesheet">
 </head>
 <body>
 
 <nav class="navbar navbar-expand-lg navbar-light menu-atas sticky-top">
   <div class="container">
-    <a class="navbar-brand" href="index.php">Lifther<span>Kriya</span></a>
+    <a class="navbar-brand" href="index.php"><span class="brand-lifther">Lifther</span><span class="brand-kriya">Kriya</span></a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Buka menu">
       <span class="navbar-toggler-icon"></span>
     </button>

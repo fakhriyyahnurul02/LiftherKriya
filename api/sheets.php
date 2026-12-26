@@ -10,28 +10,17 @@ function panggil_sheets(array $payload): ?array {
         CURLOPT_POSTFIELDS => json_encode($payload),
         CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
         CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_HEADER => true,
+        CURLOPT_FOLLOWLOCATION => true,      // otomatis ikuti redirect 302 Google Apps Script
+        CURLOPT_SSL_VERIFYPEER => false,     // cegah error sertifikat SSL di InfinityFree
         CURLOPT_TIMEOUT => 30,
     ]);
     $hasil = curl_exec($ch);
     $kodeStatus = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
     $curlError = curl_errno($ch);
     curl_close($ch);
-    if ($curlError !== 0 || $kodeStatus >= 400) return null;
 
-    $headerBody = preg_split("/\r?\n\r?\n/", (string)$hasil, 2);
-    if (count($headerBody) === 2) {
-        $headers = $headerBody[0];
-        $hasil = $headerBody[1];
-        if (preg_match('/^Location:\s*(.+)$/mi', $headers, $location)) {
-            $ch = curl_init(trim($location[1]));
-            curl_setopt_array($ch, [
-                CURLOPT_RETURNTRANSFER => true,
-                CURLOPT_TIMEOUT => 30,
-            ]);
-            $hasil = curl_exec($ch);
-            curl_close($ch);
-        }
+    if ($curlError !== 0 || $kodeStatus >= 400 || !$hasil) {
+        return null;
     }
 
     $json = json_decode((string)$hasil, true);

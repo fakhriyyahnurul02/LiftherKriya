@@ -14,15 +14,21 @@ h1, h2, h3 { color: var(--gelap); }
 h1, h2, .navbar-brand, .kaki-nama { font-family: 'Fraunces', Georgia, serif; }
 h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.1; margin-bottom: 1rem; }
 h2 { font-size: 1.9rem; margin-bottom: 1.25rem; }
-a { color: var(--coklat); }
+a { color: var(--coklat); text-decoration: none; }
+a:hover, a:focus { text-decoration: none; }
 
 /* ===== Navbar ===== */
-.menu-atas { background: #fff; border-bottom: 1px solid var(--garis); padding: .9rem 0; }
-.menu-atas .navbar-brand { font-size: 1.5rem; }
-.navbar-brand span { color: var(--coklat); }
-.menu-atas .nav-link { margin: 0 .5rem; font-weight: 500; }
-.menu-atas .nav-link.active { border-bottom: 2px solid var(--gelap); }
-.kotak-cari input { border-radius: 30px; padding-left: 1.1rem; }
+.menu-atas { background: var(--hijau) !important; border-bottom: 1px solid var(--hijau) !important; padding: .9rem 0; }
+.menu-atas .navbar-brand { color: #fff !important; font-size: 1.5rem; }
+.menu-atas .brand-lifther, .kaki .brand-lifther { color: #fff; }
+.menu-atas .brand-kriya, .kaki .brand-kriya { color: var(--emas); }
+.menu-atas .nav-link { margin: 0 .5rem; color: rgba(255,255,255,.82) !important; font-weight: 500; }
+.menu-atas .nav-link:hover, .menu-atas .nav-link:focus { color: #fff !important; }
+.menu-atas .nav-link.active { color: #fff !important; border-bottom: 2px solid #fff; }
+.menu-atas .navbar-toggler { border-color: rgba(255,255,255,.55); }
+.menu-atas .navbar-toggler-icon { filter: invert(1) grayscale(1) brightness(2); }
+.menu-atas #jumlah-keranjang { background: #fff !important; color: var(--hijau); }
+.kotak-cari input { border: 1px solid rgba(255,255,255,.55); border-radius: 30px; padding-left: 1.1rem; background: rgba(255,255,255,.96); }
 .pita-demo { background: #fff3cd; text-align: center; font-size: .8rem; padding: .25rem; }
 
 /* ===== Home ===== */
@@ -64,12 +70,15 @@ a { color: var(--coklat); }
 .btn-garis:hover { background: var(--gelap); color: #fff; }
 
 /* ===== Kartu dan halaman lain ===== */
-.kartu, .kotak { background: #fff; border: 1px solid var(--garis); border-radius: 16px; }
+.kartu, .kotak { background: #fff; border: 1px solid #aaa49c; border-radius: 16px; }
 .kartu { overflow: hidden; transition: transform .2s, box-shadow .2s; }
 .kartu:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(43,36,32,.1); }
 .kartu h3 a { text-decoration: none; color: var(--gelap); }
 .kotak { padding: 1.25rem; }
 .row.kotak { margin-left: 0; margin-right: 0; }
+.form-control, .form-select { border: 1px solid #b4aea6; }
+.form-control:focus, .form-select:focus { border-color: var(--hijau); box-shadow: 0 0 0 .15rem rgba(79,107,69,.18); }
+.btn-garis { border-width: 1px; }
 .kotak-estimasi { position: sticky; top: 100px; background: var(--muda); }
 .label-kategori { font-size: .78rem; color: var(--hijau); font-weight: 700; }
 .harga { color: var(--coklat); font-weight: 700; }
@@ -85,9 +94,11 @@ a { color: var(--coklat); }
 .batang i { display: block; height: 100%; background: var(--coklat); border-radius: 6px; }
 
 /* ===== Footer ===== */
-.kaki { background: var(--muda); padding: 3rem 0 2rem; margin-top: 5rem; }
+.kaki { background: var(--hijau) !important; color: rgba(255,255,255,.82) !important; padding: 3rem 0 2rem; margin-top: 5rem; }
 .kaki-nama { font-size: 1.4rem; }
-.kaki a { display: block; color: var(--gelap); text-decoration: none; margin-bottom: .3rem; }
+.kaki-nama, .kaki .fw-bold { color: #fff; }
+.kaki a { display: block; color: rgba(255,255,255,.82); text-decoration: none; margin-bottom: .3rem; }
+.kaki a:hover, .kaki a:focus { color: #fff; }
 .tombol-wa { position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 1000; background: #1f8f4e; color: #fff; border-radius: 30px; padding: .8rem 1.2rem; text-decoration: none; font-weight: 700; }
 
 /* ===== Katalog, detail produk, keranjang ===== */
@@ -95,6 +106,7 @@ a { color: var(--coklat); }
 .foto-detail { width: 100%; max-height: 560px; object-fit: contain; background: var(--muda); }
 .judul-produk { font-size: clamp(1.8rem, 3.5vw, 2.6rem); }
 .input-qty { width: 90px; }
+.aksi-produk { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: .55rem 1.25rem; }
 .foto-mini { width: 90px; height: 68px; object-fit: cover; }
 #isi-keranjang .btn-sm { padding: .25rem .65rem; }
 
