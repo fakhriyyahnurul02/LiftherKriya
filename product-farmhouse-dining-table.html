@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meja Makan Farmhouse | LiftherKriya</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="assets/css/style.css?v=13" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light menu-atas sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><span class="brand-lifther">Lifther</span><span class="brand-kriya">Kriya</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Buka menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav mx-auto">
+                  <li class="nav-item">
+            <a class="nav-link " href="index.html">
+                              Home                          </a>
+          </li>
+                  <li class="nav-item">
+            <a class="nav-link " href="catalog.html">
+                              Katalog                          </a>
+          </li>
+                  <li class="nav-item">
+            <a class="nav-link " href="custom-order.html">
+                              Custom Order                          </a>
+          </li>
+                  <li class="nav-item">
+            <a class="nav-link " href="lacak.html">
+                              Lacak Pesanan                          </a>
+          </li>
+                  <li class="nav-item">
+            <a class="nav-link " href="about.html">
+                              Tentang                          </a>
+          </li>
+                  <li class="nav-item">
+            <a class="nav-link " href="cart.html">
+                              <span class="visually-hidden">Keranjang</span>
+                <span class="keranjang-menu">
+                  <svg class="ikon-keranjang" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 3h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4L21 7H7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="10" cy="19" r="1.5" fill="currentColor"/>
+                    <circle cx="18" cy="19" r="1.5" fill="currentColor"/>
+                  </svg>
+                  <span class="badge rounded-pill" id="jumlah-keranjang">0</span>
+                </span>
+                          </a>
+          </li>
+              </ul>
+      <form action="catalog.html" class="kotak-cari">
+        <input type="search" name="cari" class="form-control" placeholder="Cari furniture..." aria-label="Cari furniture">
+      </form>
+    </div>
+  </div>
+</nav>
+
+<main>
+<div class="container py-4">
+  <nav aria-label="breadcrumb"><ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="catalog.html">Katalog</a></li>
+    <li class="breadcrumb-item"><a href="catalog.html?ruang=Dapur+%26+Ruang+Makan">Dapur &amp; Ruang Makan</a></li>
+    <li class="breadcrumb-item"><a href="catalog.html?ruang=Dapur+%26+Ruang+Makan&amp;kategori=Meja+Makan">Meja Makan</a></li>
+  </ol></nav>
+  <div class="row g-4">
+    <div class="col-md-6"><img src="assets/img/produk/farmhouse-dining-table.jpg" class="foto-detail rounded-4" alt="Meja Makan Farmhouse"></div>
+    <div class="col-md-6">
+      <span class="label-kategori">Meja Makan</span>
+      <h1 class="judul-produk">Meja Makan Farmhouse</h1>
+      <p><span class="teks-lembut">Belum ada ulasan</span></p>
+      <p class="harga fs-3">Rp4.600.000</p>
+      <p>Kaki bubut bergaya pedesaan (kursi dijual terpisah).</p>
+      <table class="table"><tr><th>Bahan</th><td>Jati</td></tr><tr><th>Ukuran</th><td>200 x 95 x 76 cm</td></tr><tr><th>Estimasi PO</th><td>30 hari</td></tr><tr><th>Stok tersedia</th><td><strong>50</strong> unit</td></tr></table>
+      <div class="d-flex gap-2 flex-wrap align-items-center">
+        <label for="qty" class="visually-hidden">Jumlah</label>
+        <input type="number" class="form-control input-qty" id="qty" min="1" max="50" value="1" >
+        <button class="btn btn-jati aksi-produk" data-tambah="farmhouse-dining-table" data-dari="qty" >+ Keranjang</button>
+        <a class="btn btn-garis aksi-produk" href="custom-order.html">Ukuran lain</a>
+              </div>
+    </div>
+  </div>
+  <div class="row g-4 mt-3" id="ulasan">
+    <div class="col-md-6"><h2 class="h4">Ulasan</h2>
+            <p>Belum ada ulasan untuk produk ini.</p>                </div>
+    <div class="col-md-6"><h2 class="h4">Tulis Ulasan</h2>
+                  <form method="post" class="kotak" action="product-farmhouse-dining-table.html#ulasan"><input type="text" name="website" class="jebakan" tabindex="-1" autocomplete="off">
+        <label class="form-label" for="nama">Nama</label><input class="form-control mb-2" id="nama" name="nama" maxlength="50" value="" required>
+        <label class="form-label" for="rating">Rating</label><select class="form-select mb-2" id="rating" name="rating" required><option value="">Pilih</option><option value="5">5 bintang</option><option value="4">4 bintang</option><option value="3">3 bintang</option><option value="2">2 bintang</option><option value="1">1 bintang</option></select>
+        <label class="form-label" for="komentar">Komentar</label><textarea class="form-control mb-3" id="komentar" name="komentar" rows="3" maxlength="500" required></textarea>
+        <button class="btn btn-jati">Kirim Ulasan</button>
+      </form>
+    </div>
+  </div>
+  <h2 class="h4 mt-5">Produk serupa</h2>
+  <div class="row g-4">
+    <div class="col-sm-6 col-lg-3"><div class="card h-100 kartu"><a href="product-oak-dining-table.html"><img src="assets/img/produk/oak-dining-table.jpg" loading="lazy" class="card-img-top" alt="Meja Makan Oak 6 Orang"></a><div class="card-body d-flex flex-column"><span class="label-kategori">Meja Makan · Jati finishing oak</span><h3 class="h5 mt-1"><a class="stretched" href="product-oak-dining-table.html">Meja Makan Oak 6 Orang</a></h3><div class="mb-2"><small class="text-muted">Belum ada ulasan</small></div><div class="harga mb-2">Rp3.500.000</div><div class="small teks-lembut mb-2">Stok tersedia: <strong>50</strong></div><button class="btn btn-jati mt-auto" data-tambah="oak-dining-table">+ Keranjang</button></div></div></div><div class="col-sm-6 col-lg-3"><div class="card h-100 kartu"><a href="product-oval-dining-table.html"><img src="assets/img/produk/oval-dining-table.jpg" loading="lazy" class="card-img-top" alt="Meja Makan Oval"></a><div class="card-body d-flex flex-column"><span class="label-kategori">Meja Makan · Trembesi</span><h3 class="h5 mt-1"><a class="stretched" href="product-oval-dining-table.html">Meja Makan Oval</a></h3><div class="mb-2"><small class="text-muted">Belum ada ulasan</small></div><div class="harga mb-2">Rp4.200.000</div><div class="small teks-lembut mb-2">Stok tersedia: <strong>50</strong></div><button class="btn btn-jati mt-auto" data-tambah="oval-dining-table">+ Keranjang</button></div></div></div><div class="col-sm-6 col-lg-3"><div class="card h-100 kartu"><a href="product-cane-dining-chair.html"><img src="assets/img/produk/cane-dining-chair.jpg" loading="lazy" class="card-img-top" alt="Kursi Makan Rotan"></a><div class="card-body d-flex flex-column"><span class="label-kategori">Kursi Makan · Mahoni, anyaman rotan</span><h3 class="h5 mt-1"><a class="stretched" href="product-cane-dining-chair.html">Kursi Makan Rotan</a></h3><div class="mb-2"><small class="text-muted">Belum ada ulasan</small></div><div class="harga mb-2">Rp650.000</div><div class="small teks-lembut mb-2">Stok tersedia: <strong>50</strong></div><button class="btn btn-jati mt-auto" data-tambah="cane-dining-chair">+ Keranjang</button></div></div></div><div class="col-sm-6 col-lg-3"><div class="card h-100 kartu"><a href="product-fabric-dining-chair.html"><img src="assets/img/produk/fabric-dining-chair.jpg" loading="lazy" class="card-img-top" alt="Kursi Makan Kain"></a><div class="card-body d-flex flex-column"><span class="label-kategori">Kursi Makan · Kain, kaki besi</span><h3 class="h5 mt-1"><a class="stretched" href="product-fabric-dining-chair.html">Kursi Makan Kain</a></h3><div class="mb-2"><small class="text-muted">Belum ada ulasan</small></div><div class="harga mb-2">Rp700.000</div><div class="small teks-lembut mb-2">Stok tersedia: <strong>50</strong></div><button class="btn btn-jati mt-auto" data-tambah="fabric-dining-chair">+ Keranjang</button></div></div></div>  </div>
+</div>
+</main>
+
+<footer class="kaki">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-5">
+        <p class="kaki-nama"><span class="brand-lifther">Lifther</span><span class="brand-kriya">Kriya</span></p>
+        <p class="mb-2">Gedung Fakultas Matematika dan Ilmu Pengetahuan Alam Kampus Terpadu Universitas Islam Indonesia<br>Jl. Kaliurang km 14,5 Sleman Yogyakarta 55584 Indonesia</p>
+        <div class="kontak-footer">
+          <a href="https://wa.me/6282223419252" target="_blank" rel="noopener" aria-label="WhatsApp LiftherKriya">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.48 15.05L2 22l5.09-1.51A9.96 9.96 0 1 0 12.04 2Zm5.82 14.14c-.25.69-1.44 1.32-2 1.4-.52.08-1.18.11-1.9-.12-.44-.14-1-.32-1.72-.63-3.02-1.3-4.99-4.34-5.14-4.54-.15-.2-1.23-1.64-1.23-3.12 0-1.49.78-2.22 1.06-2.52.27-.3.6-.38.8-.38h.58c.19.01.44-.07.68.52.25.61.84 2.06.91 2.21.08.15.13.33.03.52-.1.2-.15.32-.3.49-.15.17-.32.38-.46.51-.15.15-.31.31-.13.61.18.29.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.21-.31.41-.26.68-.15.29.1 1.82.86 2.13 1.02.31.16.52.23.6.36.07.13.07.75-.18 1.44Z"/></svg>
+            <span>082223419252</span>
+          </a>
+          <a href="mailto:liftherkriya@gmail.com" aria-label="Email LiftherKriya">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
+            <span>liftherkriya@gmail.com</span>
+          </a>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 ms-md-auto footer-kolom-kanan">
+        <p class="fw-bold">Belanja</p>
+        <a href="catalog.html">Katalog</a><a href="custom-order.html">Custom Order</a><a href="cart.html">Keranjang</a>
+      </div>
+      <div class="col-6 col-md-4 footer-kolom-kanan">
+        <p class="fw-bold">Bantuan</p>
+        <a href="lacak.html">Lacak Pesanan</a><a href="statistik.html">Statistik Toko</a><a href="admin-stok.html">Kelola Stok</a><a href="about.html#kirim">Info Pengiriman</a>
+      </div>
+    </div>
+    <div class="footer-hak-cipta mt-4 text-center">
+      © Hak Cipta 2026 - Proyek Responsi SIM Kelompok 3
+    </div>
+  </div>
+</footer>
+
+
+<script>window.PRODUK = {"scandinavian-sofa":{"nama":"Sofa Skandinavia 3 Dudukan","harga":4800000,"img":"produk\/scandinavian-sofa.jpg","po":30,"stok":50},"sectional-l-sofa":{"nama":"Sofa L Abu Modern","harga":7500000,"img":"produk\/sectional-l-sofa.jpg","po":35,"stok":50},"velvet-sofa":{"nama":"Sofa Beludru Hijau","harga":6200000,"img":"produk\/velvet-sofa.jpg","po":30,"stok":50},"classic-velvet-chair":{"nama":"Kursi Tamu Klasik Ukir","harga":2850000,"img":"produk\/classic-velvet-chair.jpg","po":30,"stok":50},"curved-lounge-chair":{"nama":"Kursi Lounge Lengkung","harga":2400000,"img":"produk\/curved-lounge-chair.jpg","po":21,"stok":50},"teak-accent-chair":{"nama":"Kursi Aksen Jati","harga":1750000,"img":"produk\/teak-accent-chair.jpg","po":18,"stok":50},"walnut-coffee-table":{"nama":"Meja Kopi Walnut","harga":1650000,"img":"produk\/walnut-coffee-table.jpg","po":14,"stok":50},"travertine-coffee-table":{"nama":"Meja Kopi Bulat Travertine","harga":3200000,"img":"produk\/travertine-coffee-table.jpg","po":21,"stok":50},"marble-coffee-table":{"nama":"Meja Kopi Marmer Oval","harga":3400000,"img":"produk\/marble-coffee-table.jpg","po":21,"stok":50},"oak-side-table":{"nama":"Meja Samping Oak","harga":550000,"img":"produk\/oak-side-table.jpg","po":10,"stok":50},"marble-side-table":{"nama":"Meja Samping Marmer","harga":1450000,"img":"produk\/marble-side-table.jpg","po":14,"stok":50},"travertine-side-table":{"nama":"Meja Samping Travertine","harga":1150000,"img":"produk\/travertine-side-table.jpg","po":14,"stok":50},"walnut-tv-credenza":{"nama":"Bufet TV Walnut","harga":3600000,"img":"produk\/walnut-tv-credenza.jpg","po":25,"stok":50},"rattan-tv-cabinet":{"nama":"Rak TV Rotan","harga":2500000,"img":"produk\/rattan-tv-cabinet.jpg","po":21,"stok":50},"floating-tv-unit":{"nama":"Rak TV Gantung Hitam","harga":4200000,"img":"produk\/floating-tv-unit.jpg","po":25,"stok":50},"walnut-credenza":{"nama":"Kabinet Credenza Walnut","harga":3300000,"img":"produk\/walnut-credenza.jpg","po":25,"stok":50},"scandinavian-sideboard":{"nama":"Sideboard Skandinavia","harga":2900000,"img":"produk\/scandinavian-sideboard.jpg","po":21,"stok":50},"travertine-black-cabinet":{"nama":"Kabinet Travertine Hitam","harga":4100000,"img":"produk\/travertine-black-cabinet.jpg","po":28,"stok":50},"nordic-l-sofa":{"nama":"Sofa L Nordic","harga":7200000,"img":"produk\/nordic-l-sofa.jpg","po":35,"stok":50},"curved-cream-sofa":{"nama":"Sofa Lengkung Krem","harga":9500000,"img":"produk\/curved-cream-sofa.jpg","po":45,"stok":50},"brown-leather-l-sofa":{"nama":"Sofa L Kulit Cokelat","harga":9800000,"img":"produk\/brown-leather-l-sofa.jpg","po":40,"stok":50},"wood-armchair":{"nama":"Armchair Kayu Lengkung","harga":1850000,"img":"produk\/wood-armchair.jpg","po":18,"stok":50},"leather-armchair":{"nama":"Armchair Kulit Klasik","harga":3900000,"img":"produk\/leather-armchair.jpg","po":30,"stok":50},"corduroy-armchair":{"nama":"Armchair Korduroi","harga":2700000,"img":"produk\/corduroy-armchair.jpg","po":25,"stok":50},"storage-coffee-table":{"nama":"Meja Tamu Angkat + Laci","harga":2600000,"img":"produk\/storage-coffee-table.jpg","po":21,"stok":50},"nesting-coffee-table":{"nama":"Meja Susun 3","harga":1950000,"img":"produk\/nesting-coffee-table.jpg","po":18,"stok":50},"rattan-round-table":{"nama":"Meja Bulat Rotan","harga":1350000,"img":"produk\/rattan-round-table.jpg","po":14,"stok":50},"walnut-wall-shelf":{"nama":"Rak Dinding Walnut Modular","harga":4500000,"img":"produk\/walnut-wall-shelf.jpg","po":30,"stok":50},"cube-wall-shelf":{"nama":"Rak Kubus Dinding","harga":3100000,"img":"produk\/cube-wall-shelf.jpg","po":25,"stok":50},"industrial-wall-rack":{"nama":"Rak Industrial + Tangga","harga":8500000,"img":"produk\/industrial-wall-rack.jpg","po":45,"stok":50},"jute-area-rug":{"nama":"Karpet Goni","harga":750000,"img":"produk\/jute-area-rug.jpg","po":7,"stok":50},"moroccan-rug":{"nama":"Karpet Motif Maroko","harga":950000,"img":"produk\/moroccan-rug.jpg","po":7,"stok":50},"white-shag-rug":{"nama":"Karpet Bulu Putih","harga":850000,"img":"produk\/white-shag-rug.jpg","po":7,"stok":50},"oak-dining-table":{"nama":"Meja Makan Oak 6 Orang","harga":3500000,"img":"produk\/oak-dining-table.jpg","po":25,"stok":50},"oval-dining-table":{"nama":"Meja Makan Oval","harga":4200000,"img":"produk\/oval-dining-table.jpg","po":30,"stok":50},"farmhouse-dining-table":{"nama":"Meja Makan Farmhouse","harga":4600000,"img":"produk\/farmhouse-dining-table.jpg","po":30,"stok":50},"cane-dining-chair":{"nama":"Kursi Makan Rotan","harga":650000,"img":"produk\/cane-dining-chair.jpg","po":14,"stok":50},"fabric-dining-chair":{"nama":"Kursi Makan Kain","harga":700000,"img":"produk\/fabric-dining-chair.jpg","po":14,"stok":50},"metal-dining-chair":{"nama":"Kursi Makan Besi","harga":500000,"img":"produk\/metal-dining-chair.jpg","po":10,"stok":50},"classic-kitchen-set":{"nama":"Kitchen Set Klasik Krem","harga":18500000,"img":"produk\/classic-kitchen-set.jpg","po":60,"stok":50},"modern-kitchen-set":{"nama":"Kitchen Set Modern","harga":21000000,"img":"produk\/modern-kitchen-set.jpg","po":60,"stok":50},"sage-kitchen-set":{"nama":"Kitchen Set Sage","harga":19500000,"img":"produk\/sage-kitchen-set.jpg","po":60,"stok":50},"wood-kitchen-island":{"nama":"Kitchen Island Kayu","harga":7500000,"img":"produk\/wood-kitchen-island.jpg","po":40,"stok":50},"curved-kitchen-island":{"nama":"Kitchen Island Lengkung","harga":9800000,"img":"produk\/curved-kitchen-island.jpg","po":45,"stok":50},"black-marble-island":{"nama":"Kitchen Island Marmer Hitam","harga":12500000,"img":"produk\/black-marble-island.jpg","po":45,"stok":50},"fluted-credenza":{"nama":"Bufet Beralur","harga":3400000,"img":"produk\/fluted-credenza.jpg","po":25,"stok":50},"sage-hutch-buffet":{"nama":"Bufet Hutch Sage","harga":5800000,"img":"produk\/sage-hutch-buffet.jpg","po":35,"stok":50},"wood-mesh-sideboard":{"nama":"Bufet Rustic Kawat","harga":3700000,"img":"produk\/wood-mesh-sideboard.jpg","po":28,"stok":50},"kitchen-trolley":{"nama":"Troli Rak Dapur","harga":1600000,"img":"produk\/kitchen-trolley.jpg","po":14,"stok":50},"modular-kitchen-rack":{"nama":"Rak Dapur Modular","harga":2400000,"img":"produk\/modular-kitchen-rack.jpg","po":18,"stok":50},"wall-kitchen-rack":{"nama":"Rak Dapur Dinding","harga":1200000,"img":"produk\/wall-kitchen-rack.jpg","po":14,"stok":50},"low-platform-bed":{"nama":"Ranjang Platform Rendah","harga":5200000,"img":"produk\/low-platform-bed.jpg","po":35,"stok":50},"rattan-boho-bed":{"nama":"Ranjang Boho Rotan","harga":4300000,"img":"produk\/rattan-boho-bed.jpg","po":35,"stok":50},"velvet-tufted-bed":{"nama":"Ranjang Beludru Kancing","harga":5900000,"img":"produk\/velvet-tufted-bed.jpg","po":40,"stok":50},"scandinavian-wardrobe":{"nama":"Lemari Skandinavia Cermin","harga":4500000,"img":"produk\/scandinavian-wardrobe.jpg","po":35,"stok":50},"rattan-wardrobe":{"nama":"Lemari Rotan 3 Pintu","harga":5100000,"img":"produk\/rattan-wardrobe.jpg","po":40,"stok":50},"sliding-wardrobe":{"nama":"Lemari Pintu Geser","harga":6800000,"img":"produk\/sliding-wardrobe.jpg","po":45,"stok":50},"oak-drawer-chest":{"nama":"Laci Kabinet Oak 5 Susun","harga":2400000,"img":"produk\/oak-drawer-chest.jpg","po":21,"stok":50},"rattan-dresser":{"nama":"Laci Rotan 4 Susun","harga":2300000,"img":"produk\/rattan-dresser.jpg","po":21,"stok":50},"wide-wood-dresser":{"nama":"Dresser Lebar 6 Laci","harga":3200000,"img":"produk\/wide-wood-dresser.jpg","po":25,"stok":50},"oak-bedside-table":{"nama":"Nakas Oak","harga":750000,"img":"produk\/oak-bedside-table.jpg","po":10,"stok":50},"walnut-nightstand":{"nama":"Nakas Walnut 2 Laci","harga":950000,"img":"produk\/walnut-nightstand.jpg","po":14,"stok":50},"low-nightstand":{"nama":"Nakas Rendah","harga":700000,"img":"produk\/low-nightstand.jpg","po":10,"stok":50},"scandinavian-dressing-table":{"nama":"Meja Rias Skandinavia","harga":1900000,"img":"produk\/scandinavian-dressing-table.jpg","po":18,"stok":50},"rattan-vanity-desk":{"nama":"Meja Rias Rotan","harga":2100000,"img":"produk\/rattan-vanity-desk.jpg","po":21,"stok":50},"minimalist-vanity-desk":{"nama":"Meja Rias Minimalis","harga":2000000,"img":"produk\/minimalist-vanity-desk.jpg","po":18,"stok":50},"natural-wood-vanity":{"nama":"Kabinet Wastafel Kayu","harga":3300000,"img":"produk\/natural-wood-vanity.jpg","po":25,"stok":50},"classic-bathroom-vanity":{"nama":"Kabinet Wastafel Klasik","harga":6400000,"img":"produk\/classic-bathroom-vanity.jpg","po":40,"stok":50},"rattan-storage-cabinet":{"nama":"Kabinet Rotan Serbaguna","harga":2200000,"img":"produk\/rattan-storage-cabinet.jpg","po":21,"stok":50},"rattan-trunk-bench":{"nama":"Bangku Peti Rotan","harga":1250000,"img":"produk\/rattan-trunk-bench.jpg","po":14,"stok":50},"white-storage-bench":{"nama":"Bangku Laci Putih","harga":1800000,"img":"produk\/white-storage-bench.jpg","po":18,"stok":50},"built-in-bench":{"nama":"Bangku Tanam Kamar Mandi","harga":3800000,"img":"produk\/built-in-bench.jpg","po":35,"stok":50},"folding-wall-table":{"nama":"Meja Lipat Dinding","harga":450000,"img":"produk\/folding-wall-table.jpg","po":7,"stok":50},"folding-wall-vanity":{"nama":"Meja Rias Lipat Dinding","harga":1100000,"img":"produk\/folding-wall-vanity.jpg","po":14,"stok":50},"walnut-folding-table":{"nama":"Meja Lipat Walnut","harga":600000,"img":"produk\/walnut-folding-table.jpg","po":10,"stok":50}};</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/app.js?v=15"></script>
+<script src="assets/js/gh.js"></script>
+</body>
+</html>

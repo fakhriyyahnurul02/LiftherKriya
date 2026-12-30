@@ -81,7 +81,7 @@
       jumlah += qty; subtotal += p.harga * qty; po = Math.max(po, p.po);
       html += `<div class="kotak d-flex gap-3 align-items-center mb-2 flex-wrap">
         <img src="assets/img/${p.img}" alt="" class="rounded foto-mini">
-        <div class="flex-grow-1"><a href="product.php?id=${id}"><strong>${p.nama}</strong></a><br><small>${rupiah(p.harga)}</small></div>
+        <div class="flex-grow-1"><a href="product-${id}.html"><strong>${p.nama}</strong></a><br><small>${rupiah(p.harga)}</small></div>
         <div class="btn-group"><button class="btn btn-outline-secondary btn-sm" data-ubah="${id}" data-d="-1">−</button>
         <span class="btn btn-sm">${qty}</span><button class="btn btn-outline-secondary btn-sm" data-ubah="${id}" data-d="1" ${qty >= p.stok ? 'disabled' : ''}>+</button></div>
         <strong>${rupiah(p.harga * qty)}</strong>
@@ -89,7 +89,7 @@
     }
     if ($('jumlah-keranjang')) $('jumlah-keranjang').textContent = jumlah;
     if ($('isi-keranjang')) {
-      $('isi-keranjang').innerHTML = html || '<div class="kotak">Keranjang kosong. <a href="catalog.php">Lihat katalog</a>.</div>';
+      $('isi-keranjang').innerHTML = html || '<div class="kotak">Keranjang kosong. <a href="catalog.html">Lihat katalog</a>.</div>';
       $('r-rincian').innerHTML = rincian;
       $('kosongkan').hidden = !jumlah;
       $('r-jumlah').textContent = jumlah;
@@ -168,7 +168,7 @@
     saring();
   }
 
-  // ---------- Estimasi custom (rumus sama dengan custom-order.php) ----------
+  // ---------- Estimasi custom (rumus sama dengan custom-order.html) ----------
   const f = $('form-custom');
   if (f) {
     const m = JSON.parse(f.dataset.model);

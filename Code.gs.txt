@@ -1,0 +1,88 @@
+const KOLOM = {
+  stok: ['id','stok'],
+  pesanan: ['kode','tanggal','nama','wa','alamat','item','jumlah','subtotal','metode_pembayaran','status'],
+  custom:  ['kode','tanggal','nama','wa','jenis','panjang','lebar','tinggi','kayu','finishing','catatan','estimasi_min','estimasi_max','referensi','status'],
+  ulasan:  ['tanggal','produk_id','nama','rating','komentar','status']
+};
+
+function doPost(e) {
+  try {
+    const req = JSON.parse(e.postData.contents);
+    if (req.action === 'reviews') return balas({ok:true, rows: baca('ulasan').filter(u => u.status === 'approved')});
+    if (req.action === 'stats') return balas({ok:true,
+      nilai: baca('pesanan').map(r => Number(String(r.subtotal).replace(/\D/g, ''))),
+      jenis: baca('custom').map(r => r.jenis)});
+    if (req.action === 'stock') return balas({ok:true, stok: petaStok()});
+    if (req.action === 'setstock') {
+      const sandi = PropertiesService.getScriptProperties().getProperty('ADMIN_PASSWORD');
+      if (!sandi || req.password !== sandi) return balas({ok:false, error:'Password admin salah.'});
+      if (req.stok) {
+        const kunciStok = LockService.getScriptLock();
+        kunciStok.waitLock(10000);
+        tulisStok(req.stok);
+        kunciStok.releaseLock();
+      }
+      return balas({ok:true, stok: petaStok()});
+    }
+    if (req.action === 'track') {
+      const kode = String(req.kode || '').trim().toUpperCase(), wa = nomor(req.wa);
+      if (!kode && wa.length < 10) return balas({ok:true, rows:[]});
+      const rows = baca('pesanan').concat(baca('custom'))
+        .filter(r => kode ? r.kode === kode : nomor(r.wa) === wa)
+        .map(r => { delete r.wa; delete r.alamat; delete r.referensi; return r; });
+      return balas({ok:true, rows:rows});
+    }
+    const tabel = {order:'pesanan', custom:'custom', review:'ulasan'}[req.action];
+    if (!tabel) return balas({ok:false, error:'aksi tidak dikenal'});
+    const row = req.row;
+    row.tanggal = Utilities.formatDate(new Date(), 'Asia/Jakarta', 'yyyy-MM-dd HH:mm');
+    row.status = tabel === 'ulasan' ? 'approved' : 'Diterima';
+    row.kode = (tabel === 'custom' ? 'CST-' : 'ORD-') + Utilities.getUuid().slice(0, 8).toUpperCase();
+    if (req.file) row.referensi = simpanFile(req.file);
+    const kunci = LockService.getScriptLock();
+    kunci.waitLock(10000);
+    if (tabel === 'pesanan') {
+      const stok = petaStok(), beli = JSON.parse(row.keranjang || '{}'), baru = {};
+      for (const id in beli) {
+        const sisa = id in stok ? stok[id] : 50, n = Math.floor(Number(beli[id]));
+        if (!(n > 0) || n > sisa) { kunci.releaseLock(); return balas({ok:false, error:'Stok tidak mencukupi, periksa keranjang.'}); }
+        baru[id] = sisa - n;
+      }
+      tulisStok(baru);
+    }
+    ambilSheet(tabel).appendRow(KOLOM[tabel].map(k => {
+      const v = String(row[k] === undefined ? '' : row[k]).slice(0, 500);
+      return k === 'wa' || /^[=+\-@]/.test(v) ? "'" + v : v;
+    }));
+    kunci.releaseLock();
+    return balas({ok:true, kode:row.kode});
+  } catch (err) {
+    return balas({ok:false, error:String(err)});
+  }
+}
+
+function petaStok() { return Object.fromEntries(baca('stok').map(r => [r.id, Number(r.stok)])); }
+function tulisStok(ubah) {
+  const semua = Object.assign(petaStok(), ubah);
+  const rows = Object.keys(semua).map(id => [id, Math.max(0, Math.floor(Number(semua[id])) || 0)]);
+  if (rows.length) ambilSheet('stok').getRange(2, 1, rows.length, 2).setValues(rows);
+}
+function nomor(x) { return String(x || '').replace(/\D/g, '').replace(/^(62|0)/, ''); }
+function balas(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function baca(nama) {
+  const nilai = ambilSheet(nama).getDataRange().getDisplayValues();
+  const judul = nilai.shift();
+  return nilai.map(r => Object.fromEntries(judul.map((k, i) => [k, r[i]])));
+}
+function ambilSheet(nama) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const s = ss.getSheetByName(nama) || ss.insertSheet(nama);
+  s.getRange(1, 1, 1, KOLOM[nama].length).setValues([KOLOM[nama]]);
+  return s;
+}
+function setup() { Object.keys(KOLOM).forEach(ambilSheet); }
+function simpanFile(f) {
+  const it = DriveApp.getFoldersByName('Referensi Custom Order');
+  const folder = it.hasNext() ? it.next() : DriveApp.createFolder('Referensi Custom Order');
+  return folder.createFile(Utilities.newBlob(Utilities.base64Decode(f.data), f.mime, f.name)).getUrl();
+}
