@@ -121,7 +121,7 @@ $katalog = [
     'minimalist-vanity-desk'      => ['Meja Rias Minimalis', 2000000, '140 x 45 x 75 cm', 'Jati finishing walnut', 18, 'Meja ramping dengan bangku.'],
   ],
 ],
-'Kamar Mandi & Laundry' => [
+'Kamar Mandi' => [
   'Kabinet Tahan Lembap' => [
     'natural-wood-vanity'     => ['Kabinet Wastafel Kayu', 3300000, '100 x 50 x 75 cm', 'Jati', 25, 'Jati dipilih karena tahan lembap. Wastafel terpisah.'],
     'classic-bathroom-vanity' => ['Kabinet Wastafel Klasik', 6400000, '120 x 55 x 85 cm', 'Jati, top marmer', 40, 'Banyak laci dengan top marmer.'],

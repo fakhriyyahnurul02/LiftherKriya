@@ -6,6 +6,7 @@ if (is_file(__DIR__ . '/config.local.php')) {
 }
 defined('APPS_SCRIPT_URL') || define('APPS_SCRIPT_URL', '');   // kosong = mode demo (simpan di folder data/)
 defined('APPS_SCRIPT_TOKEN') || define('APPS_SCRIPT_TOKEN', '');
+defined('ADMIN_PASSWORD_HASH') || define('ADMIN_PASSWORD_HASH', '');
 
 define('NAMA_TOKO', 'LiftherKriya');        // ganti dengan nama UMKM
 define('NOMOR_WA', '');                  // format 62812xxxx, kosong = tombol WA disembunyikan

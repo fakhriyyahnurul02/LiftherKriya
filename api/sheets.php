@@ -63,6 +63,8 @@ function ambil(string $tabel, bool $segar = false): array {
             'Kode'=>'kode', 'Tanggal'=>'tanggal', 'Nama'=>'nama', 'WhatsApp'=>'wa',
             'Wa'=>'wa', 'WA'=>'wa', 'wa'=>'wa',
             'Alamat'=>'alamat', 'Item'=>'item', 'Jumlah'=>'jumlah', 'Subtotal'=>'subtotal',
+            'Metode Pembayaran'=>'metode_pembayaran', 'metode_pembayaran'=>'metode_pembayaran',
+            'Metode_pembayaran'=>'metode_pembayaran',
             'Status'=>'status', 'Jenis'=>'jenis', 'Panjang'=>'panjang', 'Lebar'=>'lebar',
             'Tinggi'=>'tinggi', 'Kayu'=>'kayu', 'Finishing'=>'finishing', 'Catatan'=>'catatan',
             'Estimasi_min'=>'estimasi_min', 'Estimasi Min'=>'estimasi_min',

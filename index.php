@@ -17,20 +17,22 @@ $ruang = [   // nama ruangan => foto
     'Ruang Keluarga'        => 'leather-armchair',
     'Dapur & Ruang Makan'   => 'oak-dining-table',
     'Kamar Tidur'           => 'rattan-boho-bed',
-    'Kamar Mandi & Laundry' => 'natural-wood-vanity',
+    'Kamar Mandi'           => 'natural-wood-vanity',
 ];
 
-// ambil 3 ulasan terbaru yang ratingnya minimal 4
+// ambil 5 ulasan terbaru yang ratingnya minimal 4
 $testimoni = array_filter(ulasan_semua(), fn($u) => $u['rating'] >= 4);
-$testimoni = array_slice(array_reverse($testimoni), 0, 3);
+$testimoni = array_reverse($testimoni);
+$testimoniLainnya = array_slice($testimoni, 5);
+$testimoni = array_slice($testimoni, 0, 5);
 ?>
 
 <!-- 1. Bagian pembuka -->
 <section class="container pembuka">
   <div class="row align-items-center gy-5 gx-lg-5">
     <div class="col-lg-5">
-      <p class="teks-kecil">Kriya kayu dari Jepara</p>
-      <h1>Perabot yang pas untuk rumahmu</h1>
+      <p class="teks-kecil">Kriya kayu</p>
+      <h1>Furniture yang pas untuk rumahmu</h1>
       <p class="teks-lembut">Pilih yang sudah ada di katalog, atau kirim ukuranmu sendiri. Pengrajin yang mengerjakan, kamu bisa pantau sampai dikirim.</p>
       <a href="catalog.php" class="btn btn-gelap me-2 mb-2">Lihat Katalog</a>
       <a href="custom-order.php" class="btn btn-garis mb-2">Buat Custom Order</a>
@@ -176,6 +178,20 @@ $testimoni = array_slice(array_reverse($testimoni), 0, 3);
         </div>
       </div>
     <?php endforeach ?>
+    <?php foreach ($testimoniLainnya as $t): ?>
+      <div class="col-md-4 ulasan-lainnya d-none">
+        <div class="kotak h-100">
+          <?= bintang($t['rating']) ?>
+          <p class="my-2"><?= e($t['komentar']) ?></p>
+          <small class="teks-lembut"><?= e($t['nama']) ?>, <?= e($produk[$t['produk_id']]['nama'] ?? '') ?></small>
+        </div>
+      </div>
+    <?php endforeach ?>
+    <?php if ($testimoniLainnya): ?>
+      <div class="col-12 text-center">
+        <button type="button" class="btn btn-garis" data-lihat-ulasan> Lihat lainnya</button>
+      </div>
+    <?php endif ?>
   </div>
 </section>
 

@@ -3,6 +3,69 @@
   const rupiah = n => 'Rp' + Math.round(n).toLocaleString('id-ID');
   const $ = id => document.getElementById(id);
 
+  document.querySelectorAll('a[href]').forEach(link => {
+    const href = link.getAttribute('href');
+    if (!href || href.startsWith('#') || href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('javascript:')) return;
+    link.addEventListener('click', ev => {
+      if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+      ev.preventDefault();
+      document.body.classList.add('transisi-halaman');
+      setTimeout(() => { window.location.href = href; }, 220);
+    });
+  });
+
+  const header = document.querySelector('.menu-atas');
+  const sesuaikanHeader = () => header?.classList.toggle('menu-atas-scroll', window.scrollY > 20);
+  window.addEventListener('scroll', sesuaikanHeader, { passive: true });
+  sesuaikanHeader();
+
+  document.addEventListener('click', ev => {
+    const tombol = ev.target.closest('[data-lihat-ulasan]');
+    if (!tombol) return;
+    ev.preventDefault();
+    document.querySelectorAll('.ulasan-lainnya').forEach(el => {
+      el.classList.remove('d-none');
+      el.hidden = false;
+    });
+    tombol.hidden = true;
+  });
+
+  document.addEventListener('click', async ev => {
+    const tombol = ev.target.closest('[data-salin]');
+    if (!tombol) return;
+    const elemen = $(tombol.dataset.salin);
+    if (!elemen) return;
+    const teks = elemen.textContent.trim();
+    let tersalin = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(teks);
+        tersalin = true;
+      }
+    } catch {
+      tersalin = false;
+    }
+    if (!tersalin) {
+      const input = document.createElement('textarea');
+      input.value = teks;
+      input.setAttribute('readonly', '');
+      input.style.position = 'fixed';
+      input.style.top = '-9999px';
+      document.body.appendChild(input);
+      input.select();
+      input.setSelectionRange(0, input.value.length);
+      try { tersalin = document.execCommand('copy'); } catch { tersalin = false; }
+      input.remove();
+    }
+    if (tersalin) {
+      tombol.textContent = 'Kode tersalin ✓';
+      setTimeout(() => tombol.textContent = 'Salin Kode', 1800);
+    } else {
+      const dipilih = window.prompt('Salin kode pesanan:', teks);
+      if (dipilih === null) return;
+    }
+  });
+
   // ---------- Keranjang (localStorage) ----------
   const baca = () => { try { return JSON.parse(localStorage.getItem('keranjang')) || {}; } catch { return {}; } };
   const tulis = k => { try { localStorage.setItem('keranjang', JSON.stringify(k)); } catch {} gambarKeranjang(); };
@@ -61,8 +124,7 @@
   // ---------- Filter katalog ----------
   if ($('filter')) {
     const items = [...document.querySelectorAll('.item')];
-    const PER_HALAMAN = 12;
-    let batas = PER_HALAMAN;
+    let batas = 10;
     // kategori yang ditawarkan mengikuti ruangan yang dipilih
     const sesuaikanKategori = () => {
       const ruang = $('f-ruang').value;
@@ -89,15 +151,19 @@
           $('daftar').appendChild(el);
         });
       $('info-hasil').textContent = `Menampilkan ${Math.min(batas, cocokSemua)} dari ${cocokSemua} produk`;
-      $('lebih').hidden = cocokSemua <= batas;
       $('kosong').hidden = cocokSemua > 0;
     };
-    $('filter').addEventListener('input', () => { batas = PER_HALAMAN; saring(); });
-    $('lebih').addEventListener('click', () => { batas += PER_HALAMAN; saring(); });
+    $('filter').addEventListener('input', () => { saring(); });
+    $('jumlah-tampil').addEventListener('change', () => {
+      batas = Number($('jumlah-tampil').value) || 10;
+      saring();
+    });
     $('f-reset').addEventListener('click', () => {
       $('f-cari').value = $('f-ruang').value = $('f-kategori').value = '';
       $('f-harga').selectedIndex = $('f-urut').selectedIndex = 0;
-      batas = PER_HALAMAN; saring();
+      $('jumlah-tampil').value = '10';
+      batas = 10;
+      saring();
     });
     saring();
   }
@@ -112,7 +178,7 @@
       if (Math.min(p, l, t) < 20 || Math.max(p, l, t) > 400) { $('estimasi').textContent = 'Ukuran 20–400 cm'; return; }
       const h = dasar * Math.pow((p * l * t) / (bp * bl * bt), m.pangkat) * m.kayu[$('kayu').value] * m.finishing[$('finishing').value];
       const bulat = x => Math.round(x / 10000) * 10000;
-      $('estimasi').textContent = `${rupiah(bulat(h * (1 - m.rentang)))} – ${rupiah(bulat(h * (1 + m.rentang)))}`;
+      $('estimasi').textContent = rupiah(bulat(h));
     };
     // ganti jenis furniture = isi ukuran standarnya
     const ukuranStandar = () => ['panjang', 'lebar', 'tinggi'].forEach((k, i) => $(k).value = m.jenis[$('jenis').value][i]);

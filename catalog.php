@@ -18,7 +18,7 @@ $rentang = ['0-999999999'=>'Semua harga', '0-1000000'=>'Sampai Rp1 juta', '10000
     <div class="col-md-4"><label class="form-label" for="f-harga">Harga</label><select class="form-select" id="f-harga">
       <?php foreach ($rentang as $v => $teks): ?><option value="<?= $v ?>"><?= $teks ?></option><?php endforeach ?></select></div>
     <div class="col-md-4"><label class="form-label" for="f-urut">Urutkan</label><select class="form-select" id="f-urut">
-      <option value="bayes">Rekomendasi (rating Bayesian)</option><option value="murah">Harga termurah</option><option value="mahal">Harga termahal</option></select></div>
+      <option value="bayes">Rekomendasi</option><option value="murah">Harga termurah</option><option value="mahal">Harga termahal</option></select></div>
     <div class="col-md-4 d-flex align-items-end"><button type="button" class="btn btn-garis w-100" id="f-reset">Reset filter</button></div>
   </form>
   <p class="teks-lembut" id="info-hasil" aria-live="polite"></p>
@@ -27,7 +27,15 @@ $rentang = ['0-999999999'=>'Semua harga', '0-1000000'=>'Sampai Rp1 juta', '10000
     <div class="col-sm-6 col-lg-3 item" data-nama="<?= e(mb_strtolower($p['nama'] . ' ' . $p['kayu'] . ' ' . $p['kategori'])) ?>" data-ruang="<?= e($p['ruang']) ?>" data-kategori="<?= e($p['kategori']) ?>" data-harga="<?= $p['harga'] ?>" data-bayes="<?= $r['bayes'] ?>"><?= kartu_produk($id, $p) ?></div>
     <?php endforeach ?>
   </div>
-  <div class="text-center mt-4"><button type="button" class="btn btn-garis" id="lebih">Tampilkan lebih banyak</button></div>
+  <div class="d-flex justify-content-center align-items-center gap-2 mt-4">
+    <label class="form-label mb-0" for="jumlah-tampil">Tampilkan</label>
+    <select class="form-select w-auto" id="jumlah-tampil">
+      <option value="5">5</option>
+      <option value="10" selected>10</option>
+      <option value="50">50</option>
+      <option value="100">100</option>
+    </select>
+  </div>
   <p id="kosong" class="text-center py-5" hidden>Tidak ada produk yang cocok. Coba longgarkan filter.</p>
 </div>
 <?php require 'partials/footer.php'; ?>

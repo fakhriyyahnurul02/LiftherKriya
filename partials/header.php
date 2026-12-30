@@ -18,7 +18,7 @@ $menu = [
   <title><?= e($judul ?? 'Home') ?> | <?= e(NAMA_TOKO) ?></title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-  <link href="assets/css/style.css?v=9" rel="stylesheet">
+  <link href="assets/css/style.css?v=13" rel="stylesheet">
 </head>
 <body>
 
@@ -33,8 +33,19 @@ $menu = [
         <?php foreach ($menu as $file => $nama): ?>
           <li class="nav-item">
             <a class="nav-link <?= $halaman === $file ? 'active' : '' ?>" href="<?= $file ?>">
-              <?= $nama ?>
-              <?php if ($file === 'cart.php'): ?><span class="badge rounded-pill bg-dark" id="jumlah-keranjang">0</span><?php endif ?>
+              <?php if ($file === 'cart.php'): ?>
+                <span class="visually-hidden"><?= $nama ?></span>
+                <span class="keranjang-menu">
+                  <svg class="ikon-keranjang" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 3h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4L21 7H7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="10" cy="19" r="1.5" fill="currentColor"/>
+                    <circle cx="18" cy="19" r="1.5" fill="currentColor"/>
+                  </svg>
+                  <span class="badge rounded-pill" id="jumlah-keranjang">0</span>
+                </span>
+              <?php else: ?>
+                <?= $nama ?>
+              <?php endif ?>
             </a>
           </li>
         <?php endforeach ?>

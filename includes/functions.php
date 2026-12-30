@@ -124,6 +124,21 @@ function gambar(string $nama): string {
 function kartu_produk(string $id, array $p): string {
     $r = rating_produk($id);
     $info = $r['jumlah'] ? bintang($r['rata']) . ' <small>' . number_format($r['rata'], 1) . ' (' . $r['jumlah'] . ')</small>' : '<small class="text-muted">Belum ada ulasan</small>';
+    $ulasanProduk = array_values(array_filter(
+        array_reverse(ulasan_semua()),
+        fn($u) => trim((string)($u['produk_id'] ?? $u['Produk_id'] ?? '')) === $id
+    ));
+    $ringkasanUlasan = '';
+    if ($ulasanProduk) {
+        $u = $ulasanProduk[0];
+        $komentar = trim((string)($u['komentar'] ?? ''));
+        if ($komentar !== '') {
+            $ringkasanUlasan = '<div class="small teks-lembut mb-2">'
+                . '<span aria-label="Ulasan terbaru">“' . e(mb_substr($komentar, 0, 80)) . (mb_strlen($komentar) > 80 ? '...' : '') . '”</span>'
+                . ' <strong>' . e((string)($u['nama'] ?? 'Pembeli')) . '</strong>'
+                . '</div>';
+        }
+    }
     $stok = (int)$p['stok'];
     $statusStok = $stok > 0
         ? '<div class="small teks-lembut mb-2">Stok tersedia: <strong>' . $stok . '</strong></div>'
@@ -134,5 +149,5 @@ function kartu_produk(string $id, array $p): string {
     return '<div class="card h-100 kartu"><a href="product.php?id=' . e($id) . '"><img src="assets/img/' . e($p['img']) . '" loading="lazy" class="card-img-top" alt="' . e($p['nama']) . '"></a>'
         . '<div class="card-body d-flex flex-column"><span class="label-kategori">' . e($p['kategori']) . ' · ' . e($p['kayu']) . '</span>'
         . '<h3 class="h5 mt-1"><a class="stretched" href="product.php?id=' . e($id) . '">' . e($p['nama']) . '</a></h3>'
-        . '<div class="mb-2">' . $info . '</div><div class="harga mb-2">' . rupiah($p['harga']) . '</div>' . $statusStok . $tombol . '</div></div>';
+        . '<div class="mb-2">' . $info . '</div>' . $ringkasanUlasan . '<div class="harga mb-2">' . rupiah($p['harga']) . '</div>' . $statusStok . $tombol . '</div></div>';
 }

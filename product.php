@@ -8,13 +8,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nama = input('nama', 50); $komentar = input('komentar', 500); $rating = (int)input('rating', 1);
     if (!csrf_ok() || input('website') !== '') $error = 'Sesi kedaluwarsa, muat ulang halaman.';
     elseif ($nama === '' || $komentar === '' || $rating < 1 || $rating > 5) $error = 'Lengkapi nama, rating, dan komentar.';
-    elseif (simpan('ulasan', ['tanggal'=>date('Y-m-d H:i'), 'produk_id'=>$id, 'nama'=>$nama, 'rating'=>$rating, 'komentar'=>$komentar, 'status'=>'pending'])) {
+    elseif (simpan('ulasan', ['tanggal'=>date('Y-m-d H:i'), 'produk_id'=>$id, 'nama'=>$nama, 'rating'=>$rating, 'komentar'=>$komentar, 'status'=>'approved'])) {
         header('Location: product.php?id=' . urlencode($id) . '&ok=1#ulasan'); exit;
     } else $error = 'Gagal menyimpan ulasan. Coba lagi.';
 }
-if (isset($_GET['ok'])) $pesan = 'Terima kasih, ulasanmu akan tampil setelah disetujui.';
+if (isset($_GET['ok'])) $pesan = 'Terima kasih, ulasanmu sudah dipublikasikan.';
 $r = rating_produk($id);
 $ulasan = array_reverse(array_filter(ulasan_semua(), fn($u) => $u['produk_id'] === $id));
+$ulasanUtama = array_slice($ulasan, 0, 5);
+$ulasanLainnya = array_slice($ulasan, 5);
 $sebaran = array_count_values(array_map(fn($u) => (int)$u['rating'], $ulasan));
 // Produk serupa: kategori yang sama dulu, lalu ruangan yang sama
 $serupa = array_filter($produk, fn($x, $k) => $k !== $id && $x['ruang'] === $p['ruang'], ARRAY_FILTER_USE_BOTH);
@@ -52,8 +54,11 @@ $judul = $p['nama']; require 'partials/header.php';
         <?php for ($i = 5; $i >= 1; $i--): $n = $sebaran[$i] ?? 0; ?>
         <div class="baris-grafik"><span><?= $i ?> ★</span><div class="batang"><i style="width:<?= round($n / $r['jumlah'] * 100) ?>%"></i></div><span><?= $n ?></span></div>
         <?php endfor ?></div><?php endif ?>
-      <?php foreach ($ulasan as $u): ?><div class="kotak mb-2"><?= bintang((float)$u['rating']) ?> <strong><?= e($u['nama']) ?></strong><?php if (!empty($u['contoh'])): ?> <span class="badge text-bg-secondary">contoh</span><?php endif ?><p class="mb-0"><?= e($u['komentar']) ?></p></div>
+      <?php foreach ($ulasanUtama as $u): ?><div class="kotak mb-2"><?= bintang((float)$u['rating']) ?> <strong><?= e($u['nama']) ?></strong><?php if (!empty($u['contoh'])): ?> <span class="badge text-bg-secondary">contoh</span><?php endif ?><p class="mb-0"><?= e($u['komentar']) ?></p></div>
       <?php endforeach; if (!$ulasan): ?><p>Belum ada ulasan untuk produk ini.</p><?php endif ?>
+      <?php foreach ($ulasanLainnya as $u): ?><div class="kotak mb-2 ulasan-lainnya d-none"><?= bintang((float)$u['rating']) ?> <strong><?= e($u['nama']) ?></strong><?php if (!empty($u['contoh'])): ?> <span class="badge text-bg-secondary">contoh</span><?php endif ?><p class="mb-0"><?= e($u['komentar']) ?></p></div>
+      <?php endforeach ?>
+      <?php if ($ulasanLainnya): ?><button type="button" class="btn btn-garis" data-lihat-ulasan>Lihat lainnya</button><?php endif ?>
     </div>
     <div class="col-md-6"><h2 class="h4">Tulis Ulasan</h2>
       <?php if ($pesan): ?><div class="alert alert-success"><?= e($pesan) ?></div><?php endif ?>

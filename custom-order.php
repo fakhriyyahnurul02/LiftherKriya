@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$error) {
         [$bp, $bl, $bt, $dasar] = $m['jenis'][$jenis];
         $harga = $dasar * pow(($p * $l * $t) / ($bp * $bl * $bt), $m['pangkat']) * $m['kayu'][$kayu] * $m['finishing'][$fin];
-        $min = round($harga * (1 - $m['rentang']), -4); $max = round($harga * (1 + $m['rentang']), -4);
+        $hargaFinal = round($harga, -4);
         $kode = kode_pesanan('CST'); $ref = ''; $kirim = null;
         if ($berkas) {
             $namaFile = "$kode.{$berkas['ext']}";
@@ -31,8 +31,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
         $baris = ['kode'=>$kode, 'tanggal'=>date('Y-m-d H:i'), 'nama'=>$nama, 'wa'=>$wa, 'jenis'=>$jenis, 'panjang'=>$p, 'lebar'=>$l, 'tinggi'=>$t,
-                  'kayu'=>$kayu, 'finishing'=>$fin, 'catatan'=>input('catatan', 500), 'estimasi_min'=>$min, 'estimasi_max'=>$max, 'referensi'=>$ref, 'status'=>'Diterima'];
-        if (simpan('custom', $baris, $kirim)) $sukses = ['kode'=>$kode, 'min'=>$min, 'max'=>$max];
+                  'kayu'=>$kayu, 'finishing'=>$fin, 'catatan'=>input('catatan', 500), 'estimasi_min'=>$hargaFinal, 'estimasi_max'=>$hargaFinal, 'referensi'=>$ref, 'status'=>'Diterima'];
+        if (simpan('custom', $baris, $kirim)) $sukses = ['kode'=>$kode, 'harga'=>$hargaFinal];
         else $error = 'Gagal mengirim permintaan. Coba lagi.';
     }
 }
@@ -40,11 +40,15 @@ $judul = 'Custom Order'; require 'partials/header.php';
 ?>
 <div class="container py-4">
 <?php if ($sukses): ?>
-  <div class="kotak text-center"><h1>Permintaan custom diterima</h1><p>Kode pesanan:</p><p class="kode"><?= e($sukses['kode']) ?></p>
-    <p>Estimasi <?= rupiah($sukses['min']) ?> sampai <?= rupiah($sukses['max']) ?>. Harga final dikonfirmasi pengrajin.</p>
+  <div class="kotak text-center"><h1>Permintaan custom diterima</h1><p class="mb-2">Simpan kode berikut untuk melacak pesanan:</p>
+    <div class="kode-pesanan">
+      <span class="kode" id="kode-pesanan"><?= e($sukses['kode']) ?></span>
+      <button type="button" class="btn btn-garis btn-sm" data-salin="kode-pesanan">Salin Kode</button>
+    </div>
+    <p>Harga <?= rupiah($sukses['harga']) ?>. Ongkir belum termasuk.</p>
     <a class="btn btn-jati" href="lacak.php">Lacak Pesanan</a></div>
 <?php else: ?>
-  <h1>Custom Order</h1><p>Isi ukuran dan bahan, estimasi harga muncul otomatis.</p>
+  <h1>Custom Order</h1><p>Isi ukuran dan bahan, harga muncul otomatis.</p>
   <?php if ($error): ?><div class="alert alert-danger"><?= e($error) ?></div><?php endif ?>
   <form method="post" enctype="multipart/form-data" class="row g-4" id="form-custom" data-model="<?= e(json_encode($m)) ?>">
     <?= csrf_field() ?>
@@ -61,8 +65,8 @@ $judul = 'Custom Order'; require 'partials/header.php';
       <div class="col-12"><label class="form-label" for="catatan">Catatan</label><textarea class="form-control" id="catatan" name="catatan" rows="3" maxlength="500"><?= e(input('catatan', 500)) ?></textarea></div>
       <div class="col-12"><label class="form-label" for="referensi">Upload referensi (JPG/PNG/PDF, maks 2 MB)</label><input type="file" class="form-control" id="referensi" name="referensi" accept=".jpg,.jpeg,.png,.pdf"></div>
     </div></div>
-    <div class="col-lg-4"><div class="kotak kotak-estimasi"><h2 class="h5">Estimasi Harga</h2><p class="harga fs-4" id="estimasi">-</p>
-      <p class="small">Perkiraan awal dengan rentang ±15%. Belum termasuk ongkir.</p><button class="btn btn-jati w-100">Kirim Permintaan</button></div></div>
+    <div class="col-lg-4"><div class="kotak kotak-estimasi"><h2 class="h5">Harga</h2><p class="harga fs-4" id="estimasi">-</p>
+      <p class="small">Belum termasuk ongkir.</p><button class="btn btn-jati w-100">Kirim Permintaan</button></div></div>
   </form>
 <?php endif ?>
 </div>

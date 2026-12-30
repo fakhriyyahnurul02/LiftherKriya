@@ -22,7 +22,8 @@ Kalau `Code.gs` diubah: **Deploy > Manage deployments > Edit > New version**.
 
 Cara pemilik toko memakai Sheet:
 - Ubah kolom `status` pesanan menjadi `Diterima`, `Diproses`, `Finishing`, `Dikirim`, atau `Selesai`. Halaman Lacak Pesanan ikut berubah.
-- Ulasan baru berstatus `pending`. Ubah menjadi `approved` agar tampil (paling lambat 1 menit).
+- Pembeli dapat melacak pesanan dengan memasukkan nomor WhatsApp tanpa kode. Semua pesanan katalog dan custom milik nomor tersebut ditampilkan beserta nama pembeli, tanggal, kode, ringkasan pesanan, dan status.
+- Ulasan baru otomatis berstatus `approved` dan tampil di katalog serta halaman produk (paling lambat 1 menit).
 - Kelola stok produk melalui `admin-stok.php`. Stok awal setiap produk adalah 50 dan berkurang setelah pesanan berhasil disimpan.
 
 Sheet berisi nama, nomor WA, dan alamat. Untuk link di Google Classroom, bagikan **hanya ke email dosen** (Viewer),
@@ -54,7 +55,7 @@ dan Apps Script menulis baris ke Google Sheets.
 **Keranjang disimpan di mana?** Di `localStorage` browser (`assets/js/app.js`). Saat dikirim, server menghitung ulang
 harga dari `includes/produk.php`, sehingga harga tidak bisa dimanipulasi dari browser.
 
-**Rating Bayesian itu apa?** Skor = (v·R + m·C) / (v + m). v = jumlah ulasan produk, R = rata-ratanya,
+**Rating itu apa?** Skor = (v·R + m·C) / (v + m). v = jumlah ulasan produk, R = rata-ratanya,
 C = rata-rata semua ulasan, m = 5 (bobot prior). Produk dengan satu ulasan bintang 5 tidak langsung
 mengalahkan produk dengan puluhan ulasan bintang 4,8.
 
@@ -66,7 +67,7 @@ data. Katakan terus terang. Pengembangan: regresi log-linear dari data harga pen
 (pembagi n−1) menunjukkan seberapa beragam nilai pesanan.
 
 **Keamanannya?** Token CSRF, `htmlspecialchars` (cegah XSS), validasi server, cek tipe dan ukuran file,
-pencegahan rumus di Sheet, lacak pesanan butuh kode + 4 digit WA, rahasia tidak masuk GitHub.
+pencegahan rumus di Sheet, pelacakan dapat memakai nomor WhatsApp atau kode pesanan, dan rahasia tidak masuk GitHub.
 
 **Kekurangannya?** Belum ada pembayaran online atau verifikasi bahwa pengulas benar pembeli.
 Halaman Statistik masih publik, dan halaman admin stok sebaiknya dilindungi kata sandi sebelum digunakan secara publik.

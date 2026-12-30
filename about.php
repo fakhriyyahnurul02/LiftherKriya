@@ -20,8 +20,7 @@ $kirim = [
     <div class="col-lg-6">
       <p class="teks-kecil">Tentang kami</p>
       <h1>LiftherKriya</h1>
-      <p class="teks-lembut">Kami ingin membawa hasil kerja pengrajin Jepara ke pembeli yang tidak sempat datang langsung ke bengkelnya.</p>
-      <p>Nama kami berasal dari <b>Li</b> (Lili), <b>If</b> (Ifa), <b>Th</b> (Fathur), dan <b>Er</b> dari kata <i>modern</i>. <b>Kriya</b> berarti kerajinan tangan.</p>
+      <p>Di LiftherKriya, kami fokus untuk membangun website furnitur kayu yang tidak hanya fungsional dan nyaman, tetapi juga mempunyai estetika modern dengan sentuhan handmade. Setiap produknya dirancang khusus untuk menemani keseharian kamu, sekaligus memberikan kesan hangat, detail yang teliti, dan memperlihatkan nilai keindahan kayu sebagai material alami.</p>
     </div>
     <div class="col-lg-6">
       <img src="<?= gambar('hero-teras') ?>" class="img-fluid rounded-4" alt="Kursi dan meja di teras">

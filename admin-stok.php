@@ -1,5 +1,44 @@
 <?php
 require_once 'includes/functions.php';
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Pragma: no-cache');
+
+$loginError = '';
+if (($_POST['aksi'] ?? '') === 'logout') {
+    unset($_SESSION['admin_login']);
+    session_regenerate_id(true);
+}
+if (($_POST['aksi'] ?? '') === 'login') {
+    $password = is_string($_POST['password'] ?? null) ? (string)$_POST['password'] : '';
+    if (ADMIN_PASSWORD_HASH === '' || !password_verify($password, ADMIN_PASSWORD_HASH)) {
+        $loginError = 'Password admin salah.';
+    } else {
+        session_regenerate_id(true);
+        $_SESSION['admin_login'] = true;
+    }
+}
+
+$isAdmin = !empty($_SESSION['admin_login']);
+if (!$isAdmin) {
+    $judul = 'Login Admin';
+    require 'partials/header.php';
+?>
+<div class="container py-4">
+  <div class="kotak mx-auto" style="max-width:420px">
+    <h1 class="h4 mb-3">Login Admin</h1>
+    <?php if ($loginError): ?><div class="alert alert-danger"><?= e($loginError) ?></div><?php endif ?>
+    <form method="post">
+      <input type="hidden" name="aksi" value="login">
+      <label class="form-label" for="password-admin">Password</label>
+      <input type="password" class="form-control mb-3" id="password-admin" name="password" required autofocus>
+      <button type="submit" class="btn btn-jati w-100">Masuk</button>
+    </form>
+  </div>
+</div>
+<?php
+    require 'partials/footer.php';
+    exit;
+}
 
 $produk = produk_semua();
 $pesan = '';
@@ -7,7 +46,7 @@ $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!csrf_ok()) {
-        $error = 'Sesi kedaluwarsa, muat ulang halaman.';
+        $error = 'Form stok sudah kedaluwarsa atau token keamanan berubah. Muat ulang halaman, lalu coba lagi.';
     } else {
         $stokBaru = [];
 
@@ -60,6 +99,10 @@ require 'partials/header.php';
 <div class="container py-4">
   <div class="d-flex justify-content-between align-items-center gap-3 mb-3">
     <h1 class="mb-0">Kelola Stok Produk</h1>
+    <form method="post">
+      <input type="hidden" name="aksi" value="logout">
+      <button type="submit" class="btn btn-garis">Keluar</button>
+    </form>
   </div>
 
   <?php if ($pesan): ?><div class="alert alert-success"><?= e($pesan) ?></div><?php endif ?>

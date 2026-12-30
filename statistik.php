@@ -30,8 +30,7 @@ $kartu = [
     <div class="col-md-6"><div class="kotak h-100"><h2 class="h5">Minat Custom per Jenis</h2>
       <?php foreach ($jenis as $j => $f): ?><div class="baris-grafik lebar"><span><?= e($j) ?></span><div class="batang"><i style="width:<?= round($f / max($jenis) * 100) ?>%"></i></div><span><?= $f ?></span></div>
       <?php endforeach; if (!$jenis): ?><p>Belum ada pesanan custom.</p><?php endif ?></div></div>
-    <div class="col-12"><div class="kotak"><h2 class="h5">10 Produk Teratas (Rating Bayesian)</h2>
-      <p class="small">Skor = (v·R + m·C) / (v + m), dengan v = jumlah ulasan, R = rata-rata produk, C = rata-rata semua ulasan, m = 5. Produk dengan sedikit ulasan ditarik mendekati rata-rata toko.</p>
+    <div class="col-12"><div class="kotak"><h2 class="h5">10 Produk Teratas (Rating)</h2>
       <div class="table-responsive"><table class="table mb-0"><tr><th>Produk</th><th>v</th><th>R</th><th>Skor</th></tr>
       <?php foreach ($peringkat as $x): ?><tr><td><?= e($x['nama']) ?></td><td><?= $x['jumlah'] ?></td><td><?= $x['jumlah'] ? number_format($x['rata'], 2) : '-' ?></td><td><?= number_format($x['bayes'], 2) ?></td></tr><?php endforeach ?>
       </table></div></div></div>

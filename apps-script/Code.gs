@@ -3,7 +3,7 @@
 const TOKEN = 'ISI_DENGAN_TOKEN_ACAK';
 
 const KOLOM = {
-  pesanan: ['kode','tanggal','nama','wa','alamat','item','jumlah','subtotal','status'],
+  pesanan: ['kode','tanggal','nama','wa','alamat','item','jumlah','subtotal','metode_pembayaran','status'],
   custom:  ['kode','tanggal','nama','wa','jenis','panjang','lebar','tinggi','kayu','finishing','catatan','estimasi_min','estimasi_max','referensi','status'],
   ulasan:  ['tanggal','produk_id','nama','rating','komentar','status']
 };
